@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,55 +9,64 @@
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
+/* tokens: replica/design/tokens.json */
 :root{
-  --bg:#f4f6f5; --card:#fff; --ink:#1c2526; --muted:#5d6b6c; --line:#dfe5e4;
-  --brand:#0f5c63; --brand-ink:#fff;
-  --c-low:#3a6fb0; --c-normal:#2e7d4f; --c-elev:#a07a00; --c-s1:#c65a11; --c-s2:#b3261e; --c-crisis:#7a0f2e;
-  --r:14px;
+  --bg:#f4f6f5; --surface:#fff; --surface-2:#e6eeee; --border:#dfe5e4; --border-input:#7a8887;
+  --text:#1c2526; --muted:#5d6b6c; --accent:#0f5c63; --on-accent:#fff;
+  --danger:#b3261e; --danger-bg:#fbe9e7; --notice-bg:#fff8e1; --notice-text:#5c4500; --exp-bg:#fff3cd; --exp-text:#7a5a00;
+  --c-low:#3a6fb0; --c-normal:#2e7d4f; --c-elev:#8a6a00; --c-s1:#b4500f; --c-s2:#b3261e; --c-crisis:#7a0f2e;
+  --r-sm:9px; --r-md:12px; --r-lg:14px; --r-xl:18px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-ar:"Noto Sans Arabic","SF Arabic",Tahoma,system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{position:sticky;top:0;z-index:5;background:var(--brand);color:var(--brand-ink);padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;align-items:center;gap:10px}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 var(--font)}
+html[lang=ar] body{font-family:var(--font-ar);line-height:1.65}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--accent);color:var(--on-accent);padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;align-items:center;gap:8px}
 header h1{font-size:17px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header select{max-width:45%;font:inherit;font-size:15px;border:0;border-radius:10px;padding:6px 8px;background:rgba(255,255,255,.15);color:#fff}
+header select,header .lang{font:inherit;font-size:15px;border:0;border-radius:10px;padding:6px 8px;background:rgba(255,255,255,.15);color:#fff}
+header select{max-width:42%}
+header .lang{min-width:40px;font-weight:700}
+header :focus-visible{outline-color:#fff}
 header select option{color:#000}
 main{padding:14px 14px 96px;max-width:640px;margin:0 auto}
-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav{position:fixed;inset-inline:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav button{flex:1;border:0;background:none;padding:10px 0 8px;font:inherit;font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
 nav button svg{width:22px;height:22px}
-nav button.on{color:var(--brand);font-weight:600}
-.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+nav button.on{color:var(--accent);font-weight:600}
+.card{background:var(--surface);border-radius:var(--r-lg);padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 h2{font-size:18px;margin:0 0 10px}
 h3{font-size:15px;margin:0 0 8px;color:var(--muted);font-weight:600}
 .muted{color:var(--muted);font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:600;background:var(--brand);color:#fff;min-height:46px;cursor:pointer}
-.btn.sec{background:#e6eeee;color:var(--brand)}
-.btn.danger{background:#fbe9e7;color:#b3261e}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:var(--r-md);padding:12px 16px;font:inherit;font-weight:600;background:var(--accent);color:var(--on-accent);min-height:46px;cursor:pointer}
+.btn.sec{background:var(--surface-2);color:var(--accent)}
+.btn.danger{background:var(--danger-bg);color:var(--danger)}
 .btn.block{width:100%}
 .btn:disabled{opacity:.5}
 .row{display:flex;gap:10px}
 .row>*{flex:1}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
-input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--border-input);border-radius:10px;background:var(--surface);color:var(--text)}
 input.big{font-size:26px;font-weight:700;text-align:center;padding:8px}
 .big-reading{font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1}
 .big-reading small{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
 .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;color:#fff}
-.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;background:#eef1f1;color:var(--muted);margin-left:6px}
-.tag.exp{background:#fff3cd;color:#7a5a00}
-.list .item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;background:#eef1f1;color:var(--muted);margin-inline-start:6px}
+.tag.exp{background:var(--exp-bg);color:var(--exp-text)}
+.list .item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
 .list .item:last-child{border-bottom:0}
-.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
 .item .val{font-weight:700;font-size:18px;min-width:84px}
 .item .meta{flex:1;font-size:13px;color:var(--muted)}
-.item button{border:0;background:none;color:var(--muted);font-size:20px;padding:4px 8px}
-.seg{display:flex;background:#e6eeee;border-radius:12px;padding:3px;margin-bottom:12px}
-.seg button{flex:1;border:0;background:none;padding:9px 4px;border-radius:9px;font:inherit;font-size:14px;color:var(--brand)}
-.seg button.on{background:#fff;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.notice{background:#fff8e1;border:1px solid #f3d98b;border-radius:12px;padding:12px;font-size:14px}
-.warn{background:#fdecea;border:1px solid #f5c2bd;border-radius:12px;padding:12px;font-size:14px;color:#7a1a12}
-canvas.wave{width:100%;height:110px;background:#111;border-radius:12px;display:block}
+.item .del{border:0;background:none;color:var(--muted);font-size:22px;padding:4px 10px;min-height:40px}
+.seg{display:flex;background:var(--surface-2);border-radius:var(--r-md);padding:3px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;padding:9px 4px;border-radius:var(--r-sm);font:inherit;font-size:14px;color:var(--accent)}
+.seg button.on{background:var(--surface);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.notice{background:var(--notice-bg);color:var(--notice-text);border:1px solid #f3d98b;border-radius:var(--r-md);padding:12px;font-size:14px}
+.warn{background:var(--danger-bg);border:1px solid #f5c2bd;border-radius:var(--r-md);padding:12px;font-size:14px;color:#7a1a12}
+canvas.wave{width:100%;height:110px;background:#111;border-radius:var(--r-md);display:block}
 .ring{width:160px;height:160px;margin:8px auto;position:relative}
 .ring svg{transform:rotate(-90deg)}
 .ring .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -65,20 +74,38 @@ canvas.wave{width:100%;height:110px;background:#111;border-radius:12px;display:b
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 .hidden{display:none!important}
-dialog{border:0;border-radius:18px;padding:20px;max-width:440px;width:calc(100% - 32px)}
+dialog{border:0;border-radius:var(--r-xl);padding:20px;max-width:440px;width:calc(100% - 32px)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
-img.preview{max-width:100%;border-radius:12px;display:block;margin:8px 0}
-.stat{background:#f4f6f5;border-radius:12px;padding:10px;text-align:center}
+img.preview{max-width:100%;border-radius:var(--r-md);display:block;margin:8px 0}
+.stat{background:var(--bg);border-radius:var(--r-md);padding:10px;text-align:center}
 .stat b{display:block;font-size:20px}
 .stat span{font-size:12px;color:var(--muted)}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#eef1f1;margin:0 6px 6px 0;font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#eef1f1;margin:0 0 6px;margin-inline-end:6px;font-size:14px}
 .chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.toast{position:fixed;inset-inline:12px;bottom:calc(76px + env(safe-area-inset-bottom));margin:0 auto;max-width:520px;background:#1c2526;color:#fff;border-radius:var(--r-md);padding:10px 14px;display:flex;align-items:center;gap:10px;z-index:9;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.toast span{flex:1}
+.toast button{border:0;background:none;color:#8fe3d0;font:inherit;font-weight:700;padding:6px 8px}
+.num{direction:ltr;unicode-bidi:isolate}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tagbtn{border:1px solid var(--border-input);background:var(--surface);color:var(--text);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;min-height:38px}
+.tagbtn[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+#lock{position:fixed;inset:0;background:var(--accent);color:#fff;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px}
+#lock input{max-width:220px;font-size:28px;text-align:center;letter-spacing:8px}
+#lock .btn{background:#fff;color:var(--accent);min-width:220px}
+#lock .link{background:none;border:0;color:#cfe9e6;font:inherit;text-decoration:underline}
+.med{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.med:last-child{border-bottom:0}
+.med div{flex:1}
+table.rep{width:100%;border-collapse:collapse;font-size:13px}
+table.rep th,table.rep td{padding:5px 6px;border-bottom:1px solid var(--border);text-align:start}
+@media print{header,nav,.noprint,#toast{display:none!important} main{padding:0;max-width:none} .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid} body{background:#fff}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Family Pressure Log</h1>
-  <select id="profileSel" aria-label="Family member"></select>
+  <h1 data-t="appName"></h1>
+  <select id="profileSel" data-t-aria="member"></select>
+  <button class="lang" id="langBtn" aria-label="Language / اللغة"></button>
 </header>
 
 <main>
@@ -86,65 +113,66 @@ img.preview{max-width:100%;border-radius:12px;display:block;margin:8px 0}
   <section id="v-home">
     <div class="card" id="latestCard"></div>
     <div class="card">
-      <h2>Add a reading</h2>
+      <h2 data-t="addReading"></h2>
       <div class="grid3">
-        <button class="btn sec" data-go="add" data-mode="manual">Type it</button>
-        <button class="btn sec" data-go="add" data-mode="photo">Photo of cuff</button>
-        <button class="btn sec" data-go="add" data-mode="finger">Fingertip</button>
+        <button class="btn sec" data-go="add" data-mode="manual" data-t="modeManual"></button>
+        <button class="btn sec" data-go="add" data-mode="photo" data-t="modePhoto"></button>
+        <button class="btn sec" data-go="add" data-mode="finger" data-t="modeFinger"></button>
       </div>
     </div>
     <div class="card" id="homeStats"></div>
-    <p class="notice">Not a medical device. The fingertip blood pressure number is an experimental estimate and can be badly wrong. Use a validated arm cuff for real readings, and talk to a doctor about any result that worries you.</p>
+    <p class="notice" data-t="homeNotice"></p>
   </section>
 
   <!-- ADD -->
   <section id="v-add" class="hidden">
-    <div class="seg" id="addSeg">
-      <button data-mode="manual">Type it</button>
-      <button data-mode="photo">Photo of cuff</button>
-      <button data-mode="finger">Fingertip</button>
+    <div class="seg" id="addSeg" role="tablist">
+      <button role="tab" data-mode="manual" data-t="modeManual"></button>
+      <button role="tab" data-mode="photo" data-t="modePhoto"></button>
+      <button role="tab" data-mode="finger" data-t="modeFinger"></button>
     </div>
 
     <div id="m-photo" class="card hidden">
-      <h2>Read a cuff monitor's screen</h2>
-      <p class="muted">Take a clear, straight photo of the monitor's display after it finishes. The app reads the numbers, then you check them below.</p>
+      <h2 data-t="photoTitle"></h2>
+      <p class="muted" data-t="photoHelp"></p>
       <input type="file" id="photoIn" accept="image/*" capture="environment" class="hidden">
-      <button class="btn block" id="photoBtn">Take or choose photo</button>
-      <img id="photoPrev" class="preview hidden" alt="Photo of the monitor">
-      <p id="ocrStatus" class="muted"></p>
+      <button class="btn block" id="photoBtn" data-t="photoBtn"></button>
+      <img id="photoPrev" class="preview hidden" alt="">
+      <p id="ocrStatus" class="muted" role="status"></p>
     </div>
 
     <div id="m-finger" class="card hidden">
-      <h2>Fingertip measurement</h2>
-      <p class="muted">Cover the back camera <b>and</b> flash fully with your fingertip. Press lightly, keep still, sit down. It takes 30 seconds.</p>
-      <canvas class="wave" id="wave" width="600" height="110"></canvas>
+      <h2 data-t="fingerTitle"></h2>
+      <p class="muted" data-t="fingerHelp"></p>
+      <canvas class="wave" id="wave" width="600" height="110" aria-hidden="true"></canvas>
       <div class="ring">
-        <svg width="160" height="160"><circle cx="80" cy="80" r="70" stroke="#e6eeee" stroke-width="12" fill="none"/><circle id="ringArc" cx="80" cy="80" r="70" stroke="#0f5c63" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="440" stroke-dashoffset="440"/></svg>
-        <div class="center"><b id="liveHr">--</b><span class="muted">bpm</span></div>
+        <svg width="160" height="160" aria-hidden="true"><circle cx="80" cy="80" r="70" stroke="#e6eeee" stroke-width="12" fill="none"/><circle id="ringArc" cx="80" cy="80" r="70" stroke="#0f5c63" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="440" stroke-dashoffset="440"/></svg>
+        <div class="center"><b id="liveHr" class="num">--</b><span class="muted" data-t="bpm"></span></div>
       </div>
-      <p id="fingerStatus" class="muted" style="text-align:center">Ready</p>
-      <button class="btn block" id="fingerBtn">Start</button>
+      <p id="fingerStatus" class="muted" style="text-align:center" role="status" aria-live="polite"></p>
+      <button class="btn block" id="fingerBtn" data-t="start"></button>
       <video id="cam" playsinline muted class="hidden"></video>
       <div id="fingerResult" class="hidden" style="margin-top:12px"></div>
     </div>
 
     <div id="m-form" class="card">
-      <h2 id="formTitle">Type the reading</h2>
+      <h2 id="formTitle"></h2>
       <div class="grid3">
-        <div><label for="fSys">Systolic (top)</label><input class="big" id="fSys" type="number" inputmode="numeric" min="50" max="260" placeholder="120"></div>
-        <div><label for="fDia">Diastolic (bottom)</label><input class="big" id="fDia" type="number" inputmode="numeric" min="30" max="160" placeholder="80"></div>
-        <div><label for="fPul">Pulse</label><input class="big" id="fPul" type="number" inputmode="numeric" min="30" max="220" placeholder="70"></div>
+        <div><label for="fSys" data-t="sys"></label><input class="big num" id="fSys" type="number" inputmode="numeric" min="50" max="260" placeholder="120"></div>
+        <div><label for="fDia" data-t="dia"></label><input class="big num" id="fDia" type="number" inputmode="numeric" min="30" max="160" placeholder="80"></div>
+        <div><label for="fPul" data-t="pulse"></label><input class="big num" id="fPul" type="number" inputmode="numeric" min="30" max="220" placeholder="70"></div>
       </div>
       <div class="row" style="margin-top:10px">
-        <div><label for="fWhen">When</label><input id="fWhen" type="datetime-local"></div>
-        <div><label for="fArm">Arm</label><select id="fArm"><option value="">-</option><option>Left</option><option>Right</option></select></div>
+        <div><label for="fWhen" data-t="when"></label><input id="fWhen" type="datetime-local" class="num"></div>
+        <div><label for="fArm" data-t="arm"></label><select id="fArm"><option value="">-</option><option value="Left" data-t="left"></option><option value="Right" data-t="right"></option></select></div>
       </div>
-      <div style="margin-top:10px"><label for="fNote">Note</label><input id="fNote" placeholder="e.g. after medicine, after walk"></div>
+      <div style="margin-top:10px"><label data-t="tagsLbl"></label><div class="tags" id="fTags"></div></div>
+      <div style="margin-top:10px"><label for="fNote" data-t="note"></label><input id="fNote" data-t-ph="notePh"></div>
       <p id="formPreview" style="margin:12px 0 0"></p>
-      <p id="formErr" class="warn hidden"></p>
+      <p id="formErr" class="warn hidden" role="alert"></p>
       <div class="row" style="margin-top:12px">
-        <button class="btn sec" id="cancelAdd">Cancel</button>
-        <button class="btn" id="saveBtn">Save</button>
+        <button class="btn sec" id="cancelAdd" data-t="cancel"></button>
+        <button class="btn" id="saveBtn" data-t="save"></button>
       </div>
     </div>
   </section>
@@ -152,11 +180,11 @@ img.preview{max-width:100%;border-radius:12px;display:block;margin:8px 0}
   <!-- HISTORY -->
   <section id="v-history" class="hidden">
     <div class="card">
-      <h2>History</h2>
+      <h2 data-t="history"></h2>
       <div class="seg" id="srcSeg">
-        <button data-src="all" class="on">All</button>
-        <button data-src="cuff">Cuff only</button>
-        <button data-src="finger">Fingertip</button>
+        <button data-src="all" class="on" data-t="all"></button>
+        <button data-src="cuff" data-t="cuffOnly"></button>
+        <button data-src="finger" data-t="fingertip"></button>
       </div>
       <div class="list" id="histList"></div>
     </div>
@@ -165,116 +193,297 @@ img.preview{max-width:100%;border-radius:12px;display:block;margin:8px 0}
   <!-- TRENDS -->
   <section id="v-trends" class="hidden">
     <div class="card">
-      <h2>Trends</h2>
+      <h2 data-t="trends"></h2>
       <div class="seg" id="rangeSeg">
-        <button data-days="7">7 days</button>
-        <button data-days="30" class="on">30 days</button>
-        <button data-days="90">90 days</button>
-        <button data-days="3650">All</button>
+        <button data-days="7" data-t="d7"></button>
+        <button data-days="14" data-t="d14"></button>
+        <button data-days="30" class="on" data-t="d30"></button>
+        <button data-days="90" data-t="d90"></button>
+        <button data-days="3650" data-t="all"></button>
       </div>
-      <div id="chart"></div>
+      <select id="tagFilter" style="margin-bottom:10px" data-t-aria="tagsLbl"></select>
+      <div id="chart" dir="ltr"></div>
       <div class="legend" style="margin-top:8px">
-        <span><i class="dot" style="background:#b3261e"></i>Systolic</span>
-        <span><i class="dot" style="background:#3a6fb0"></i>Diastolic</span>
-        <span><i class="dot" style="background:#888;width:10px;height:10px"></i>Pulse</span>
-        <span>Hollow points = fingertip estimate</span>
+        <span><i class="dot" style="background:#b3261e"></i><span data-t="sysShort"></span></span>
+        <span><i class="dot" style="background:#3a6fb0"></i><span data-t="diaShort"></span></span>
+        <span><i class="dot" style="background:#888"></i><span data-t="pulse"></span></span>
+        <span data-t="hollow"></span>
       </div>
     </div>
     <div class="card" id="trendStats"></div>
+    <button class="btn block noprint" id="reportBtn" data-t="reportBtn" style="margin-bottom:12px"></button>
     <div class="card">
-      <h3>Colour guide (adult ranges, mmHg)</h3>
+      <h3 data-t="guideTitle"></h3>
       <div id="catGuide"></div>
-      <p class="muted">Based on common adult guideline ranges (American Heart Association style). Your doctor may set a different target for you.</p>
+      <p class="muted" data-t="guideNote"></p>
     </div>
+  </section>
+
+  <!-- REPORT (print / save as PDF) -->
+  <section id="v-report" class="hidden">
+    <div class="row noprint" style="margin-bottom:12px">
+      <button class="btn sec" data-go="trends" data-t="back"></button>
+      <button class="btn" id="printBtn" data-t="print"></button>
+    </div>
+    <div id="reportBody"></div>
   </section>
 
   <!-- SETTINGS -->
   <section id="v-settings" class="hidden">
     <div class="card">
-      <h2>Family members</h2>
+      <h2 data-t="members"></h2>
       <div id="profList"></div>
       <div class="row" style="margin-top:10px">
-        <input id="newName" placeholder="Name, e.g. Mum">
-        <button class="btn" id="addProf" style="flex:none">Add</button>
+        <input id="newName" data-t-ph="namePh" maxlength="30">
+        <button class="btn" id="addProf" style="flex:none" data-t="add"></button>
       </div>
     </div>
     <div class="card">
-      <h2>Fingertip calibration</h2>
-      <p class="muted">The fingertip BP estimate only works after calibration. Right after a real cuff reading, do a fingertip measurement and tap <b>Calibrate from this</b>. Redo it every few weeks or after medicine changes.</p>
+      <h2 data-t="medsTitle"></h2>
+      <p class="muted" data-t="medsHelp"></p>
+      <div id="medList"></div>
+      <div class="row" style="margin-top:10px">
+        <input id="medName" data-t-ph="medPh" maxlength="40">
+        <input id="medDose" data-t-ph="dosePh" maxlength="30">
+      </div>
+      <button class="btn sec block" id="addMed" data-t="addMed" style="margin-top:8px"></button>
+    </div>
+    <div class="card">
+      <h2 data-t="calTitle"></h2>
+      <p class="muted" data-t="calHelp"></p>
       <div id="calInfo"></div>
     </div>
     <div class="card">
-      <h2>Your data</h2>
-      <p class="muted">Everything stays on this phone. Nothing is uploaded. Make a backup now and then.</p>
+      <h2 data-t="dataTitle"></h2>
+      <p class="muted" data-t="dataHelp"></p>
       <div class="row" style="flex-wrap:wrap">
-        <button class="btn sec" id="csvBtn">Export CSV (for doctor)</button>
-        <button class="btn sec" id="bakBtn">Backup file</button>
+        <button class="btn sec" id="csvBtn" data-t="csv"></button>
+        <button class="btn sec" id="bakBtn" data-t="backup"></button>
       </div>
       <div style="margin-top:10px">
-        <input type="file" id="restoreIn" accept="application/json" class="hidden">
-        <button class="btn sec block" id="restoreBtn">Restore from backup</button>
+        <input type="file" id="restoreIn" accept="application/json,.json" class="hidden">
+        <button class="btn sec block" id="restoreBtn" data-t="restore"></button>
       </div>
     </div>
     <div class="card">
-      <h2>About</h2>
-      <p class="notice">This app is not a medical device and does not diagnose anything. Camera (fingertip) blood pressure apps have been shown in studies to be inaccurate. Heart rate from the fingertip is usually close; the blood pressure figure is only a rough, experimental estimate. Always confirm with a validated arm cuff. If a cuff reading is above 180/120, or you have chest pain, shortness of breath, weakness, or trouble speaking, call 998 (UAE ambulance) or 999.</p>
+      <h2 data-t="pinTitle"></h2>
+      <p class="muted" data-t="pinHelp"></p>
+      <div id="pinBox"></div>
+    </div>
+    <div class="card">
+      <h2 data-t="about"></h2>
+      <p class="notice" data-t="aboutText"></p>
     </div>
   </section>
 </main>
 
 <nav id="nav">
-  <button data-go="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-  <button data-go="add" data-mode="manual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Add</button>
-  <button data-go="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>History</button>
-  <button data-go="trends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg>Trends</button>
-  <button data-go="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Family</button>
+  <button data-go="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="home"></span></button>
+  <button data-go="add" data-mode="manual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span data-t="add"></span></button>
+  <button data-go="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-t="history"></span></button>
+  <button data-go="trends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/></svg><span data-t="trends"></span></button>
+  <button data-go="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span data-t="family"></span></button>
 </nav>
 
+<div id="lock" class="hidden">
+  <h2 data-t="locked"></h2>
+  <input id="pinIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off" class="num" data-t-aria="pinEnter">
+  <button class="btn" id="unlockBtn" data-t="unlock"></button>
+  <p id="pinErr" role="alert"></p>
+  <button class="link" id="forgotBtn" data-t="forgot"></button>
+</div>
+
+<div id="toast" class="toast hidden" role="status"><span id="toastMsg"></span><button id="toastAct"></button></div>
+
 <dialog id="welcome">
-  <h2>Before you start</h2>
-  <p>This is a personal tracker for your family. It is <b>not a medical device</b>.</p>
-  <ul>
-    <li>Arm cuff readings (typed or from a photo) are as good as your cuff.</li>
-    <li>Fingertip heart rate is usually close.</li>
-    <li>Fingertip blood pressure is an <b>experimental estimate</b>, often wrong. Never use it to decide on medicine.</li>
-  </ul>
-  <button class="btn block" id="welcomeOk">I understand</button>
+  <h2 data-t="welcomeTitle"></h2>
+  <div data-t-html="welcomeBody"></div>
+  <button class="btn block" id="welcomeOk" data-t="understand"></button>
 </dialog>
 
 <script>
 "use strict";
+/* ---------- text (English + Arabic). Arabic written fresh; needs a native speaker's check. ---------- */
+const STR = {
+en:{
+  appName:"Family Pressure Log", member:"Family member", addReading:"Add a reading",
+  modeManual:"Type it", modePhoto:"Photo of cuff", modeFinger:"Fingertip",
+  homeNotice:"Not a medical device. The fingertip blood pressure number is an experimental estimate and can be badly wrong. Use a validated arm cuff for real readings, and talk to a doctor about any result that worries you.",
+  photoTitle:"Read a cuff monitor's screen", photoHelp:"Take a clear, straight photo of the monitor's display after it finishes. The app reads the numbers, then you check them below.",
+  photoBtn:"Take or choose photo", photoAlt:"Photo of the monitor",
+  fingerTitle:"Fingertip measurement", fingerHelp:"Cover the back camera and flash fully with your fingertip. Press lightly, keep still, sit down. It takes 30 seconds.",
+  bpm:"bpm", start:"Start", stop:"Stop", ready:"Ready", stopped:"Stopped.", done:"Done",
+  typeTitle:"Type the reading", checkTitle:"Check the numbers",
+  sys:"Systolic (top)", dia:"Diastolic (bottom)", pulse:"Pulse", sysShort:"Systolic", diaShort:"Diastolic",
+  when:"When", arm:"Arm", left:"Left", right:"Right", note:"Note", notePh:"e.g. after medicine, after walk",
+  cancel:"Cancel", save:"Save", history:"History", all:"All", cuffOnly:"Cuff only", fingertip:"Fingertip",
+  trends:"Trends", d7:"7 days", d30:"30 days", d90:"90 days", hollow:"Hollow points = fingertip estimate",
+  guideTitle:"Colour guide (adult ranges, mmHg)", guideNote:"Based on common adult guideline ranges (American Heart Association style). Your doctor may set a different target for you.",
+  members:"Family members", namePh:"Name, e.g. Mum", add:"Add", rename:"Rename", remove:"Remove", readingsN:"{n} readings",
+  calTitle:"Fingertip calibration", calHelp:"The fingertip BP estimate only works after calibration. Right after a real cuff reading, do a fingertip measurement and tap “Calibrate from this”. Redo it every few weeks or after medicine changes.",
+  calOn:"{name} is calibrated: cuff {sys}/{dia} at fingertip heart rate {hr}, on {date}.", calOff:"{name} is not calibrated yet, so fingertip measurements show heart rate only.", calClear:"Clear calibration",
+  dataTitle:"Your data", dataHelp:"Everything stays on this phone. Nothing is uploaded. Make a backup now and then.",
+  csv:"Export CSV (for doctor)", backup:"Backup file", restore:"Restore from backup",
+  about:"About", aboutText:"This app is not a medical device and does not diagnose anything. Camera (fingertip) blood pressure apps have been shown in studies to be inaccurate. Heart rate from the fingertip is usually close; the blood pressure figure is only a rough, experimental estimate. Always confirm with a validated arm cuff. If a cuff reading is above 180/120, or there is chest pain, shortness of breath, weakness, or trouble speaking, call 998 (UAE ambulance) or 999.",
+  home:"Home", family:"Family",
+  welcomeTitle:"Before you start", understand:"I understand",
+  welcomeBody:"<p>This is a personal tracker for your family. It is <b>not a medical device</b>.</p><ul><li>Arm cuff readings (typed or from a photo) are as good as your cuff.</li><li>Fingertip heart rate is usually close.</li><li>Fingertip blood pressure is an <b>experimental estimate</b>, often wrong. Never use it to decide on medicine.</li></ul>",
+  noReadings:"No readings yet. Add the first one below.", latest:"latest", fingerEst:"fingertip estimate", pulseN:"Pulse {n}",
+  crisisWarn:"Very high. Rest 5 minutes and measure again. If it stays this high, or there is chest pain, breathlessness, weakness or trouble speaking, call 998 now.",
+  week:"Last 7 days (cuff readings)", average:"average", avgPulse:"avg pulse", readings:"readings", noWeek:"No cuff readings this week.",
+  nothing:"Nothing here yet.", hrOnly:"Heart rate only", src_manual:"typed", src_photo:"photo", src_finger:"fingertip", armTag:"{arm} arm",
+  del:"Delete", deleted:"Reading deleted", undo:"Undo",
+  need2:"Add at least two readings in this period to see a chart.", summary:"Summary (cuff readings only)", highest:"highest top", lowest:"lowest top", noPeriod:"No cuff readings in this period.",
+  chartAria:"Blood pressure trend",
+  renamePrompt:"New name", removeConfirm:"Remove {name} and all their readings?",
+  restoreConfirm:"Replace everything on this phone with this backup?", restored:"Restored.", notBackup:"That file is not a backup from this app.",
+  eBoth:"Enter both the top and bottom numbers.", eSys:"Top number should be between 50 and 260.", eDia:"Bottom number should be between 30 and 160.",
+  eSwap:"The top number must be higher than the bottom number. Check they are not swapped.", ePulse:"Pulse should be between 30 and 220.",
+  ocrReading:"Reading the numbers…", ocrFound:"Found these numbers. Please check them against the monitor and fix anything wrong before saving.",
+  ocrNone:"Couldn't read the numbers clearly. Type them in below, or try a straighter photo without glare.",
+  ocrOffline:"Reading photos needs internet the first time. Type the numbers in below.", ocrFail:"Couldn't read the photo. Type the numbers in below.",
+  noCam:"This browser can't use the camera. Open the app from its https web address in Safari or Chrome.",
+  camDenied:"Camera permission was refused. Allow camera access for this page in your browser settings.",
+  torchOn:"Place your fingertip over the camera and flash.", torchOff:"Flash can't be turned on in this browser. Measure next to a bright lamp or window, finger over the camera.",
+  cover:"Cover the camera and flash completely with your fingertip.", still:"Keep still…", finding:"Finding your pulse…",
+  weak:"The signal was too weak or unsteady to measure. Cover the camera and flash fully, press lightly (not hard), stay still and try again. Warm hands help.",
+  hr:"heart rate", quality:"signal quality", bpEst:"BP estimate",
+  estNote:"<b>Experimental estimate only.</b> Based on {name}'s cuff calibration and today's heart rate. It can be off by 15 mmHg or more. Do not use it for medicine decisions.",
+  stale:" Calibration is over 30 days old: redo it with a cuff.", noCal:"No BP estimate yet: {name} needs a one-time calibration with a real cuff (see below).",
+  calFrom:"Calibrate from this", useRecent:"Use the cuff reading {sys}/{dia} from {time}?", enterCuff:"Enter the cuff reading you just took, like 128/82",
+  writeLike:"Write it like 128/82", badNums:"Those numbers don't look right.", calDone:"Calibrated {name}. Future fingertip readings will show an experimental BP estimate.",
+  fingerNote:"fingertip", fingerNoteEst:"fingertip estimate", me:"Me",
+  cat_crisis:"Very high: get help now", cat_s2:"High (stage 2)", cat_s1:"High (stage 1)", cat_elev:"Elevated", cat_low:"Low", cat_normal:"Normal",
+  rule_crisis:"above 180 or above 120", rule_s2:"140+ or 90+", rule_s1:"130–139 or 80–89", rule_elev:"120–129 and below 80", rule_low:"below 90 or below 60", rule_normal:"below 120 and below 80",
+  tagsLbl:"Tags", allTags:"All tags", tag_morning:"Morning", tag_evening:"Evening", tag_meds:"After medicine", tag_exercise:"After exercise", tag_stress:"Stressed", tag_clinic:"At clinic",
+  d14:"14 days", morningAvg:"morning avg", eveningAvg:"evening avg", reportBtn:"Doctor report (print or PDF)", back:"Back", print:"Print / Save as PDF",
+  repTitle:"Blood pressure report", repFor:"{name} · {from} to {to}", repSrc:"Arm cuff readings only (fingertip estimates excluded). Made with a personal tracker, not a medical device.",
+  colDate:"Date and time", colBP:"BP", colPulse:"Pulse", colCat:"Category", colTags:"Tags / note", repMeds:"Current medicines", repNone:"None listed",
+  medsTitle:"Medicines", medsHelp:"Keep {name}'s medicine list here and tap “Taken” when a dose is taken. It goes on the doctor report. (Phone reminders need a native app; set an alarm for now.)",
+  medPh:"Medicine, e.g. Amlodipine", dosePh:"Dose, e.g. 5 mg morning", addMed:"Add medicine", taken:"Taken", lastTaken:"last taken {time}", neverTaken:"not logged yet", medLogged:"Logged {name}",
+  pinTitle:"PIN lock", pinHelp:"Ask for a PIN when the app opens. It keeps casual eyes out; it is not strong encryption.", pinSet:"Set PIN", pinChange:"Change PIN", pinOff:"Turn off PIN", pinIsOn:"PIN is on.", pinIsOff:"PIN is off.",
+  pinNew:"New PIN (4 to 8 digits)", pinAgain:"Type the PIN again", pinMismatch:"PINs didn't match or were too short.", pinSaved:"PIN saved.",
+  locked:"Family Pressure Log is locked", pinEnter:"Enter PIN", unlock:"Unlock", pinWrong:"Wrong PIN.", forgot:"Forgot PIN?",
+  forgotConfirm:"Without the PIN the only way in is to erase ALL readings on this phone. Erase everything?",
+},
+ar:{
+  appName:"سجل ضغط العائلة", member:"فرد العائلة", addReading:"أضف قراءة",
+  modeManual:"إدخال يدوي", modePhoto:"صورة الجهاز", modeFinger:"طرف الإصبع",
+  homeNotice:"هذا التطبيق ليس جهازًا طبيًا. رقم الضغط من طرف الإصبع تقدير تجريبي وقد يكون خاطئًا كثيرًا. استخدم جهاز ضغط معتمدًا يُلبس على الذراع للقراءات الحقيقية، واستشر الطبيب في أي نتيجة تقلقك.",
+  photoTitle:"قراءة شاشة جهاز الضغط", photoHelp:"التقط صورة واضحة ومستقيمة لشاشة الجهاز بعد انتهاء القياس. يقرأ التطبيق الأرقام، ثم تتحقق منها في الأسفل.",
+  photoBtn:"التقط صورة أو اخترها", photoAlt:"صورة شاشة الجهاز",
+  fingerTitle:"القياس بطرف الإصبع", fingerHelp:"غطِّ الكاميرا الخلفية والفلاش بالكامل بطرف إصبعك. اضغط بخفة، ولا تتحرك، واجلس. يستغرق القياس ٣٠ ثانية.",
+  bpm:"نبضة/دقيقة", start:"ابدأ", stop:"إيقاف", ready:"جاهز", stopped:"تم الإيقاف.", done:"انتهى",
+  typeTitle:"أدخل القراءة", checkTitle:"تحقق من الأرقام",
+  sys:"الانقباضي (العلوي)", dia:"الانبساطي (السفلي)", pulse:"النبض", sysShort:"الانقباضي", diaShort:"الانبساطي",
+  when:"الوقت", arm:"الذراع", left:"اليسرى", right:"اليمنى", note:"ملاحظة", notePh:"مثلًا: بعد الدواء، بعد المشي",
+  cancel:"إلغاء", save:"حفظ", history:"السجل", all:"الكل", cuffOnly:"الجهاز فقط", fingertip:"طرف الإصبع",
+  trends:"الاتجاهات", d7:"٧ أيام", d30:"٣٠ يومًا", d90:"٩٠ يومًا", hollow:"النقاط المفرغة = تقدير طرف الإصبع",
+  guideTitle:"دليل الألوان (للبالغين، ملم زئبق)", guideNote:"مبني على النطاقات الشائعة للبالغين (على نمط جمعية القلب الأمريكية). قد يحدد لك طبيبك هدفًا مختلفًا.",
+  members:"أفراد العائلة", namePh:"الاسم، مثلًا: أمي", add:"إضافة", rename:"تغيير الاسم", remove:"حذف", readingsN:"{n} قراءة",
+  calTitle:"معايرة طرف الإصبع", calHelp:"تقدير الضغط بطرف الإصبع يعمل فقط بعد المعايرة. مباشرة بعد قراءة حقيقية من جهاز الذراع، قم بقياس طرف الإصبع واضغط «معايرة من هذه القراءة». أعد المعايرة كل بضعة أسابيع أو عند تغيير الدواء.",
+  calOn:"تمت معايرة {name}: الجهاز {sys}/{dia} عند نبض {hr} بطرف الإصبع، بتاريخ {date}.", calOff:"لم تتم معايرة {name} بعد، لذا يعرض قياس طرف الإصبع النبض فقط.", calClear:"مسح المعايرة",
+  dataTitle:"بياناتك", dataHelp:"كل شيء يبقى على هذا الهاتف ولا يُرفع أي شيء. احفظ نسخة احتياطية من حين لآخر.",
+  csv:"تصدير CSV (للطبيب)", backup:"ملف نسخة احتياطية", restore:"استعادة من نسخة احتياطية",
+  about:"حول التطبيق", aboutText:"هذا التطبيق ليس جهازًا طبيًا ولا يشخّص أي حالة. أظهرت الدراسات أن تطبيقات قياس الضغط بالكاميرا (طرف الإصبع) غير دقيقة. النبض من طرف الإصبع يكون قريبًا عادةً، أما رقم الضغط فهو تقدير تجريبي تقريبي فقط. تأكد دائمًا بجهاز ذراع معتمد. إذا كانت قراءة الجهاز أعلى من 180/120، أو كان هناك ألم في الصدر أو ضيق في التنفس أو ضعف أو صعوبة في الكلام، اتصل بالرقم 998 (الإسعاف في الإمارات) أو 999.",
+  home:"الرئيسية", family:"العائلة",
+  welcomeTitle:"قبل أن تبدأ", understand:"فهمت",
+  welcomeBody:"<p>هذا متتبع شخصي لعائلتك، وهو <b>ليس جهازًا طبيًا</b>.</p><ul><li>قراءات جهاز الذراع (يدويًا أو من صورة) دقيقة بقدر دقة جهازك.</li><li>النبض من طرف الإصبع يكون قريبًا عادةً.</li><li>ضغط الدم من طرف الإصبع <b>تقدير تجريبي</b> وغالبًا ما يكون خاطئًا. لا تعتمد عليه أبدًا في قرارات الدواء.</li></ul>",
+  noReadings:"لا توجد قراءات بعد. أضف أول قراءة في الأسفل.", latest:"آخر قراءة", fingerEst:"تقدير طرف الإصبع", pulseN:"النبض {n}",
+  crisisWarn:"مرتفع جدًا. استرح ٥ دقائق ثم أعد القياس. إذا بقي بهذا الارتفاع، أو كان هناك ألم في الصدر أو ضيق تنفس أو ضعف أو صعوبة في الكلام، اتصل بـ 998 الآن.",
+  week:"آخر ٧ أيام (قراءات الجهاز)", average:"المتوسط", avgPulse:"متوسط النبض", readings:"قراءات", noWeek:"لا توجد قراءات من الجهاز هذا الأسبوع.",
+  nothing:"لا شيء هنا بعد.", hrOnly:"النبض فقط", src_manual:"يدوي", src_photo:"صورة", src_finger:"طرف الإصبع", armTag:"الذراع {arm}",
+  del:"حذف", deleted:"تم حذف القراءة", undo:"تراجع",
+  need2:"أضف قراءتين على الأقل في هذه الفترة لعرض الرسم البياني.", summary:"ملخص (قراءات الجهاز فقط)", highest:"أعلى انقباضي", lowest:"أدنى انقباضي", noPeriod:"لا توجد قراءات من الجهاز في هذه الفترة.",
+  chartAria:"اتجاه ضغط الدم",
+  renamePrompt:"الاسم الجديد", removeConfirm:"حذف {name} وكل قراءاته؟",
+  restoreConfirm:"استبدال كل البيانات على هذا الهاتف بهذه النسخة الاحتياطية؟", restored:"تمت الاستعادة.", notBackup:"هذا الملف ليس نسخة احتياطية من هذا التطبيق.",
+  eBoth:"أدخل الرقمين العلوي والسفلي.", eSys:"يجب أن يكون الرقم العلوي بين 50 و260.", eDia:"يجب أن يكون الرقم السفلي بين 30 و160.",
+  eSwap:"يجب أن يكون الرقم العلوي أكبر من السفلي. تأكد أنهما غير مقلوبين.", ePulse:"يجب أن يكون النبض بين 30 و220.",
+  ocrReading:"جارٍ قراءة الأرقام…", ocrFound:"وجدنا هذه الأرقام. يرجى مطابقتها مع شاشة الجهاز وتصحيح أي خطأ قبل الحفظ.",
+  ocrNone:"تعذّرت قراءة الأرقام بوضوح. أدخلها يدويًا في الأسفل، أو جرّب صورة أكثر استقامة وبدون انعكاس.",
+  ocrOffline:"قراءة الصور تحتاج إلى الإنترنت في المرة الأولى. أدخل الأرقام يدويًا في الأسفل.", ocrFail:"تعذّرت قراءة الصورة. أدخل الأرقام يدويًا في الأسفل.",
+  noCam:"هذا المتصفح لا يستطيع استخدام الكاميرا. افتح التطبيق من عنوانه الآمن https في Safari أو Chrome.",
+  camDenied:"تم رفض إذن الكاميرا. اسمح بالوصول إلى الكاميرا لهذه الصفحة من إعدادات المتصفح.",
+  torchOn:"ضع طرف إصبعك على الكاميرا والفلاش.", torchOff:"لا يمكن تشغيل الفلاش في هذا المتصفح. قِس بجانب مصباح قوي أو نافذة، مع وضع إصبعك على الكاميرا.",
+  cover:"غطِّ الكاميرا والفلاش بالكامل بطرف إصبعك.", still:"لا تتحرك…", finding:"جارٍ البحث عن النبض…",
+  weak:"الإشارة ضعيفة أو غير ثابتة. غطِّ الكاميرا والفلاش بالكامل، واضغط بخفة لا بقوة، ولا تتحرك ثم أعد المحاولة. اليدان الدافئتان تساعدان.",
+  hr:"النبض", quality:"جودة الإشارة", bpEst:"تقدير الضغط",
+  estNote:"<b>تقدير تجريبي فقط.</b> مبني على معايرة {name} بالجهاز وعلى نبض اليوم. قد يختلف بمقدار 15 ملم زئبق أو أكثر. لا تعتمد عليه في قرارات الدواء.",
+  stale:" مرّ على المعايرة أكثر من ٣٠ يومًا: أعدها باستخدام الجهاز.", noCal:"لا يوجد تقدير للضغط بعد: يحتاج {name} إلى معايرة لمرة واحدة بجهاز حقيقي (انظر في الأسفل).",
+  calFrom:"معايرة من هذه القراءة", useRecent:"استخدام قراءة الجهاز {sys}/{dia} من {time}؟", enterCuff:"أدخل قراءة الجهاز التي أخذتها للتو، مثل 128/82",
+  writeLike:"اكتبها هكذا: 128/82", badNums:"هذه الأرقام لا تبدو صحيحة.", calDone:"تمت معايرة {name}. ستعرض قياسات طرف الإصبع القادمة تقديرًا تجريبيًا للضغط.",
+  fingerNote:"طرف الإصبع", fingerNoteEst:"تقدير طرف الإصبع", me:"أنا",
+  cat_crisis:"مرتفع جدًا: اطلب المساعدة الآن", cat_s2:"مرتفع (المرحلة ٢)", cat_s1:"مرتفع (المرحلة ١)", cat_elev:"فوق الطبيعي", cat_low:"منخفض", cat_normal:"طبيعي",
+  rule_crisis:"أعلى من 180 أو أعلى من 120", rule_s2:"140 فأكثر أو 90 فأكثر", rule_s1:"130–139 أو 80–89", rule_elev:"120–129 وأقل من 80", rule_low:"أقل من 90 أو أقل من 60", rule_normal:"أقل من 120 وأقل من 80",
+  tagsLbl:"وسوم", allTags:"كل الوسوم", tag_morning:"صباحًا", tag_evening:"مساءً", tag_meds:"بعد الدواء", tag_exercise:"بعد الرياضة", tag_stress:"متوتر", tag_clinic:"في العيادة",
+  d14:"١٤ يومًا", morningAvg:"متوسط الصباح", eveningAvg:"متوسط المساء", reportBtn:"تقرير للطبيب (طباعة أو PDF)", back:"رجوع", print:"طباعة / حفظ PDF",
+  repTitle:"تقرير ضغط الدم", repFor:"{name} · من {from} إلى {to}", repSrc:"قراءات جهاز الذراع فقط (دون تقديرات طرف الإصبع). أُعدّ بمتتبع شخصي، وليس بجهاز طبي.",
+  colDate:"التاريخ والوقت", colBP:"الضغط", colPulse:"النبض", colCat:"الفئة", colTags:"الوسوم / ملاحظة", repMeds:"الأدوية الحالية", repNone:"لا يوجد",
+  medsTitle:"الأدوية", medsHelp:"احتفظ بقائمة أدوية {name} هنا واضغط «تم أخذه» عند أخذ الجرعة. تظهر القائمة في تقرير الطبيب. (التذكيرات على الهاتف تحتاج تطبيقًا أصليًا؛ استخدم المنبه حاليًا.)",
+  medPh:"اسم الدواء، مثلًا: أملوديبين", dosePh:"الجرعة، مثلًا: 5 ملغ صباحًا", addMed:"إضافة دواء", taken:"تم أخذه", lastTaken:"آخر جرعة {time}", neverTaken:"لم يُسجَّل بعد", medLogged:"تم تسجيل {name}",
+  pinTitle:"قفل برمز", pinHelp:"اطلب رمزًا عند فتح التطبيق. يمنع الاطلاع العابر، لكنه ليس تشفيرًا قويًا.", pinSet:"تعيين رمز", pinChange:"تغيير الرمز", pinOff:"إيقاف الرمز", pinIsOn:"الرمز مفعّل.", pinIsOff:"الرمز غير مفعّل.",
+  pinNew:"رمز جديد (من 4 إلى 8 أرقام)", pinAgain:"أعد كتابة الرمز", pinMismatch:"الرمزان غير متطابقين أو قصيران جدًا.", pinSaved:"تم حفظ الرمز.",
+  locked:"سجل ضغط العائلة مقفل", pinEnter:"أدخل الرمز", unlock:"فتح", pinWrong:"رمز خاطئ.", forgot:"نسيت الرمز؟",
+  forgotConfirm:"بدون الرمز، الطريقة الوحيدة للدخول هي مسح كل القراءات على هذا الهاتف. هل تريد مسح كل شيء؟",
+}};
+const t = (k, v={}) => (STR[S.lang]?.[k] ?? STR.en[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
+
 /* ---------- storage ---------- */
 const KEY = "fpl.v1";
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 let S = load();
 function load(){
-  try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.profiles) return s; }catch(e){}
-  const p = {id:uid(), name:"Me", color:"#0f5c63", cal:null};
-  return {profiles:[p], readings:[], active:p.id, seenNotice:false};
+  try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.profiles){ s.lang ||= "en"; return s; } }catch(e){}
+  const lang = (navigator.language||"").startsWith("ar") ? "ar" : "en";
+  const p = {id:uid(), name: lang==="ar" ? "أنا" : "Me", cal:null};
+  return {profiles:[p], readings:[], active:p.id, seenNotice:false, lang};
 }
 function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
+// Ask the browser not to clear our data when space is low.
+if(navigator.storage?.persist) navigator.storage.persist().catch(()=>{});
 const prof = () => S.profiles.find(p => p.id === S.active) || S.profiles[0];
 const mine = () => S.readings.filter(r => r.profileId === prof().id).sort((a,b) => b.t - a.t);
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const N = s => `<bdi class="num">${s}</bdi>`;   // numbers stay left-to-right inside Arabic text
+const loc = () => S.lang === "ar" ? "ar-AE-u-nu-latn" : undefined;
+
+/* ---------- language ---------- */
+function applyLang(){
+  const ar = S.lang === "ar";
+  document.documentElement.lang = S.lang; document.documentElement.dir = ar ? "rtl" : "ltr";
+  document.title = t("appName");
+  $("langBtn").textContent = ar ? "EN" : "ع";
+  for(const el of document.querySelectorAll("[data-t]")) el.textContent = t(el.dataset.t);
+  for(const el of document.querySelectorAll("[data-t-html]")) el.innerHTML = t(el.dataset.tHtml);
+  for(const el of document.querySelectorAll("[data-t-ph]")) el.placeholder = t(el.dataset.tPh);
+  for(const el of document.querySelectorAll("[data-t-aria]")) el.setAttribute("aria-label", t(el.dataset.tAria));
+  $("photoPrev").alt = t("photoAlt");
+  $("formTitle").textContent = t(addMode==="photo" ? "checkTitle" : "typeTitle");
+  if(!running) { $("fingerBtn").textContent = t("start"); }
+  renderTagBtns();
+}
+$("langBtn").onclick = () => { S.lang = S.lang === "ar" ? "en" : "ar"; save(); applyLang(); render(); };
 
 /* ---------- categories (adult, AHA-style) ---------- */
 const CATS = [
-  {k:"crisis", name:"Very high: get help now", color:"var(--c-crisis)", test:(s,d)=>s>180||d>120, rule:"above 180 or above 120"},
-  {k:"s2", name:"High (stage 2)", color:"var(--c-s2)", test:(s,d)=>s>=140||d>=90, rule:"140+ or 90+"},
-  {k:"s1", name:"High (stage 1)", color:"var(--c-s1)", test:(s,d)=>s>=130||d>=80, rule:"130–139 or 80–89"},
-  {k:"elev", name:"Elevated", color:"var(--c-elev)", test:(s,d)=>s>=120, rule:"120–129 and below 80"},
-  {k:"low", name:"Low", color:"var(--c-low)", test:(s,d)=>s<90||d<60, rule:"below 90 or below 60"},
-  {k:"normal", name:"Normal", color:"var(--c-normal)", test:()=>true, rule:"below 120 and below 80"},
+  {k:"crisis", color:"var(--c-crisis)", test:(s,d)=>s>180||d>120},
+  {k:"s2", color:"var(--c-s2)", test:(s,d)=>s>=140||d>=90},
+  {k:"s1", color:"var(--c-s1)", test:(s,d)=>s>=130||d>=80},
+  {k:"elev", color:"var(--c-elev)", test:(s,d)=>s>=120},
+  {k:"low", color:"var(--c-low)", test:(s,d)=>s<90||d<60},
+  {k:"normal", color:"var(--c-normal)", test:()=>true},
 ];
 const cat = (s,d) => CATS.find(c => c.test(s,d));
+const catName = c => t("cat_"+c.k);
 
 /* ---------- navigation ---------- */
 let view = "home";
 function go(v, mode){
   view = v;
   for(const s of document.querySelectorAll("main>section")) s.classList.toggle("hidden", s.id !== "v-"+v);
-  for(const b of document.querySelectorAll("#nav button")) b.classList.toggle("on", b.dataset.go === v);
+  for(const b of document.querySelectorAll("#nav button")){ const on = b.dataset.go === v; b.classList.toggle("on", on); on ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"); }
   if(v !== "add") stopFinger();
   if(v === "add") setMode(mode || "manual");
   render();
@@ -287,13 +496,12 @@ document.addEventListener("click", e => {
 
 /* ---------- profile select ---------- */
 function renderProfiles(){
-  const sel = $("profileSel");
-  sel.innerHTML = S.profiles.map(p => `<option value="${p.id}" ${p.id===S.active?"selected":""}>${esc(p.name)}</option>`).join("");
+  $("profileSel").innerHTML = S.profiles.map(p => `<option value="${p.id}" ${p.id===S.active?"selected":""}>${esc(p.name)}</option>`).join("");
 }
 $("profileSel").onchange = e => { S.active = e.target.value; save(); render(); };
 
 /* ---------- render ---------- */
-function fmtTime(t){ return new Date(t).toLocaleString(undefined,{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}); }
+function fmtTime(ts){ return new Date(ts).toLocaleString(loc(),{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}); }
 const isCuff = r => r.source !== "finger";
 function render(){
   renderProfiles();
@@ -301,30 +509,53 @@ function render(){
   if(view === "history") renderHistory();
   if(view === "trends") renderTrends();
   if(view === "settings") renderSettings();
+  if(view === "report") renderReport();
+}
+function renderReport(){
+  const from = Date.now() - rangeDays*864e5, p = prof();
+  const rs = mine().filter(r => r.t >= from && r.sys && isCuff(r));
+  const a = avg(rs), am = avg(rs.filter(isMorning)), pm = avg(rs.filter(r=>!isMorning(r)));
+  const counts = {}; for(const r of rs){ const k = cat(r.sys,r.dia).k; counts[k]=(counts[k]||0)+1; }
+  const d = ts => new Date(ts).toLocaleDateString(loc(),{day:"numeric",month:"short",year:"numeric"});
+  const meds = (p.meds||[]);
+  renderTrends();  // to build the chart
+  const chart = $("chart").innerHTML;
+  $("reportBody").innerHTML = `<div class="card"><h2>${t("repTitle")}</h2>
+    <p><b>${t("repFor",{name:esc(p.name), from:d(rs.length?rs[rs.length-1].t:from), to:d(Date.now())})}</b></p>
+    <p class="muted">${t("repSrc")}</p>
+    <div class="grid3"><div class="stat"><b>${a.sys?N(`${a.sys}/${a.dia}`):"–"}</b><span>${t("average")}</span></div>
+      <div class="stat"><b>${am.sys?N(`${am.sys}/${am.dia}`):"–"}</b><span>${t("morningAvg")}</span></div>
+      <div class="stat"><b>${pm.sys?N(`${pm.sys}/${pm.dia}`):"–"}</b><span>${t("eveningAvg")}</span></div></div>
+    <div style="margin-top:10px">${CATS.filter(c=>counts[c.k]).map(c=>`<span class="chip"><i style="background:${c.color}"></i>${catName(c)}: ${N(counts[c.k])}</span>`).join("")}</div>
+    <div dir="ltr" style="margin-top:8px">${chart}</div></div>
+    <div class="card"><h3>${t("repMeds")}</h3>${meds.length?`<ul>${meds.map(m=>`<li>${esc(m.name)}${m.dose?` · ${esc(m.dose)}`:""}</li>`).join("")}</ul>`:`<p class="muted">${t("repNone")}</p>`}</div>
+    <div class="card"><table class="rep"><thead><tr><th>${t("colDate")}</th><th>${t("colBP")}</th><th>${t("colPulse")}</th><th>${t("colCat")}</th><th>${t("colTags")}</th></tr></thead><tbody>
+    ${rs.map(r=>`<tr><td>${fmtTime(r.t)}</td><td>${N(`${r.sys}/${r.dia}`)}</td><td>${r.pulse?N(r.pulse):""}</td><td>${catName(cat(r.sys,r.dia))}</td><td>${(r.tags||[]).map(k=>t("tag_"+k)).join(", ")}${r.note?` ${esc(r.note)}`:""}</td></tr>`).join("")}
+    </tbody></table></div>`;
 }
 function renderHome(){
   const rs = mine();
   const last = rs.find(r => r.sys);
   const el = $("latestCard");
   if(!last){
-    el.innerHTML = `<h3>${esc(prof().name)}</h3><p>No readings yet. Add the first one below.</p>`;
+    el.innerHTML = `<h3>${esc(prof().name)}</h3><p>${t("noReadings")}</p>`;
   } else {
     const c = cat(last.sys, last.dia);
-    el.innerHTML = `<h3>${esc(prof().name)} · latest</h3>
-      <div class="big-reading">${last.sys}/${last.dia} <small>mmHg</small></div>
-      <p style="margin:8px 0 4px"><span class="pill" style="background:${c.color}">${c.name}</span>
-      ${last.pulse?`<span class="muted" style="margin-left:8px">Pulse ${last.pulse}</span>`:""}
-      ${last.source==="finger"?'<span class="tag exp">fingertip estimate</span>':""}</p>
+    el.innerHTML = `<h3>${esc(prof().name)} · ${t("latest")}</h3>
+      <div class="big-reading">${N(`${last.sys}/${last.dia}`)} <small>mmHg</small></div>
+      <p style="margin:8px 0 4px"><span class="pill" style="background:${c.color}">${catName(c)}</span>
+      ${last.pulse?`<span class="muted" style="margin-inline-start:8px">${t("pulseN",{n:N(last.pulse)})}</span>`:""}
+      ${last.source==="finger"?`<span class="tag exp">${t("fingerEst")}</span>`:""}</p>
       <p class="muted" style="margin:0">${fmtTime(last.t)}</p>
-      ${c.k==="crisis" && isCuff(last)?'<p class="warn" style="margin-top:10px">Very high. Rest 5 minutes and measure again. If it stays this high, or there is chest pain, breathlessness, weakness or trouble speaking, call 998 now.</p>':""}`;
+      ${c.k==="crisis" && isCuff(last)?`<p class="warn" role="alert" style="margin-top:10px">${t("crisisWarn")}</p>`:""}`;
   }
   const week = rs.filter(r => isCuff(r) && r.sys && r.t > Date.now()-7*864e5);
   const a = avg(week);
-  $("homeStats").innerHTML = `<h3>Last 7 days (cuff readings)</h3>` + (week.length ?
-    `<div class="grid3"><div class="stat"><b>${a.sys}/${a.dia}</b><span>average</span></div>
-     <div class="stat"><b>${a.pulse||"–"}</b><span>avg pulse</span></div>
-     <div class="stat"><b>${week.length}</b><span>readings</span></div></div>` :
-    `<p class="muted">No cuff readings this week.</p>`);
+  $("homeStats").innerHTML = `<h3>${t("week")}</h3>` + (week.length ?
+    `<div class="grid3"><div class="stat"><b>${N(`${a.sys}/${a.dia}`)}</b><span>${t("average")}</span></div>
+     <div class="stat"><b>${N(a.pulse||"–")}</b><span>${t("avgPulse")}</span></div>
+     <div class="stat"><b>${N(week.length)}</b><span>${t("readings")}</span></div></div>` :
+    `<p class="muted">${t("noWeek")}</p>`);
 }
 function avg(rs){
   const m = k => { const v = rs.map(r=>r[k]).filter(Boolean); return v.length ? Math.round(v.reduce((a,b)=>a+b,0)/v.length) : null; };
@@ -338,41 +569,57 @@ function renderHistory(){
   if(srcFilter==="cuff") rs = rs.filter(isCuff);
   if(srcFilter==="finger") rs = rs.filter(r => !isCuff(r));
   const el = $("histList");
-  if(!rs.length){ el.innerHTML = `<p class="muted">Nothing here yet.</p>`; return; }
+  if(!rs.length){ el.innerHTML = `<p class="muted">${t("nothing")}</p>`; return; }
   el.innerHTML = rs.map(r => {
     const c = r.sys ? cat(r.sys, r.dia) : null;
-    const src = {manual:"typed", photo:"photo", finger:"fingertip"}[r.source] || r.source;
     return `<div class="item"><span class="dot" style="background:${c?c.color:"#999"}"></span>
-      <span class="val">${r.sys?`${r.sys}/${r.dia}`:"–"}</span>
-      <span class="meta">${r.pulse?`♥ ${r.pulse} · `:""}${fmtTime(r.t)}<br>${c?c.name:"Heart rate only"}<span class="tag ${r.source==="finger"?"exp":""}">${src}</span>${r.arm?`<span class="tag">${esc(r.arm)} arm</span>`:""}${r.note?` · ${esc(r.note)}`:""}</span>
-      <button aria-label="Delete" data-del="${r.id}">×</button></div>`;
+      <span class="val">${r.sys?N(`${r.sys}/${r.dia}`):"–"}</span>
+      <span class="meta">${r.pulse?`♥ ${N(r.pulse)} · `:""}${fmtTime(r.t)}<br>${c?catName(c):t("hrOnly")}<span class="tag ${r.source==="finger"?"exp":""}">${t("src_"+r.source)}</span>${r.arm?`<span class="tag">${t("armTag",{arm:t(r.arm==="Left"?"left":"right")})}</span>`:""}${(r.tags||[]).map(k=>`<span class="tag">${t("tag_"+k)}</span>`).join("")}${r.note?` · ${esc(r.note)}`:""}</span>
+      <button class="del" aria-label="${t("del")}" data-del="${r.id}">×</button></div>`;
   }).join("");
 }
+// Delete with undo (no confirm dialog).
+let undoTimer = 0;
 $("histList").onclick = e => {
   const b = e.target.closest("[data-del]"); if(!b) return;
-  if(confirm("Delete this reading?")){ S.readings = S.readings.filter(r => r.id !== b.dataset.del); save(); renderHistory(); }
+  const i = S.readings.findIndex(r => r.id === b.dataset.del); if(i<0) return;
+  const [gone] = S.readings.splice(i,1); save(); renderHistory();
+  toast(t("deleted"), t("undo"), () => { S.readings.push(gone); save(); render(); });
 };
+function toast(msg, act, fn){
+  clearTimeout(undoTimer);
+  $("toastMsg").textContent = msg; $("toastAct").textContent = act||""; $("toastAct").classList.toggle("hidden", !act);
+  $("toastAct").onclick = () => { hideToast(); fn && fn(); };
+  $("toast").classList.remove("hidden");
+  undoTimer = setTimeout(hideToast, 6000);
+}
+function hideToast(){ $("toast").classList.add("hidden"); }
 
 /* ---------- trends chart (SVG) ---------- */
-let rangeDays = 30;
+let rangeDays = 30, tagSel = "";
+$("tagFilter").onchange = e => { tagSel = e.target.value; renderTrends(); };
+$("reportBtn").onclick = () => go("report");
+$("printBtn").onclick = () => window.print();
+const isMorning = r => new Date(r.t).getHours() < 12;  // morning/evening tags are set from the reading's own time
 $("rangeSeg").onclick = e => { const b=e.target.closest("button"); if(!b) return; rangeDays=+b.dataset.days; segOn("rangeSeg",b); renderTrends(); };
 function renderTrends(){
   const from = Date.now() - rangeDays*864e5;
-  const rs = mine().filter(r => r.t >= from && r.sys).reverse();
+  const tf = $("tagFilter");
+  tf.innerHTML = `<option value="">${t("allTags")}</option>` + TAGS.map(k=>`<option value="${k}" ${k===tagSel?"selected":""}>${t("tag_"+k)}</option>`).join("");
+  const rs = mine().filter(r => r.t >= from && r.sys && (!tagSel || (r.tags||[]).includes(tagSel))).reverse();
   const W=600,H=260,L=34,R=8,T=10,B=24;
   const el = $("chart");
-  if(rs.length < 2){ el.innerHTML = `<p class="muted">Add at least two readings in this period to see a chart.</p>`; }
+  if(rs.length < 2){ el.innerHTML = `<p class="muted" dir="auto">${t("need2")}</p>`; }
   else{
-    const t0 = rs[0].t, t1 = rs[rs.length-1].t || t0+1;
+    const t0 = rs[0].t, t1 = rs[rs.length-1].t;
     const lo = 40, hi = Math.max(200, ...rs.map(r=>r.sys+10));
-    const x = t => L + (W-L-R) * (t1===t0 ? .5 : (t-t0)/(t1-t0));
+    const x = ts => L + (W-L-R) * (t1===t0 ? .5 : (ts-t0)/(t1-t0));
     const y = v => T + (H-T-B) * (1 - (v-lo)/(hi-lo));
     let g = "";
-    // guide bands
     g += `<rect x="${L}" y="${y(hi)}" width="${W-L-R}" height="${y(140)-y(hi)}" fill="#b3261e" opacity=".06"/>`;
     g += `<rect x="${L}" y="${y(140)}" width="${W-L-R}" height="${y(130)-y(140)}" fill="#c65a11" opacity=".07"/>`;
     for(const v of [60,80,90,120,140,160,180].filter(v=>v<hi)){
-      g += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#dfe5e4" ${[80,120].includes(v)?'stroke-dasharray="4 3" stroke="#9fb3b0"':""}/>`;
+      g += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${[80,120].includes(v)?"#9fb3b0":"#dfe5e4"}" ${[80,120].includes(v)?'stroke-dasharray="4 3"':""}/>`;
       g += `<text x="${L-5}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="#5d6b6c">${v}</text>`;
     }
     const line = (k,col,w) => `<polyline fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" points="${rs.filter(r=>r[k]).map(r=>`${x(r.t).toFixed(1)},${y(r[k]).toFixed(1)}`).join(" ")}"/>`;
@@ -382,39 +629,68 @@ function renderTrends(){
       for(const [k,col] of [["sys","#b3261e"],["dia","#3a6fb0"]])
         g += `<circle cx="${x(r.t)}" cy="${y(r[k])}" r="4" fill="${exp?"#fff":col}" stroke="${col}" stroke-width="2"/>`;
     }
-    const d0 = new Date(t0).toLocaleDateString(undefined,{day:"numeric",month:"short"});
-    const d1 = new Date(t1).toLocaleDateString(undefined,{day:"numeric",month:"short"});
-    g += `<text x="${L}" y="${H-6}" font-size="11" fill="#5d6b6c">${d0}</text><text x="${W-R}" y="${H-6}" font-size="11" text-anchor="end" fill="#5d6b6c">${d1}</text>`;
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Blood pressure trend">${g}</svg>`;
+    const dfmt = ts => new Date(ts).toLocaleDateString(loc(),{day:"numeric",month:"short"});
+    g += `<text x="${L}" y="${H-6}" font-size="11" fill="#5d6b6c">${dfmt(t0)}</text><text x="${W-R}" y="${H-6}" font-size="11" text-anchor="end" fill="#5d6b6c">${dfmt(t1)}</text>`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t("chartAria")}">${g}</svg>`;
   }
   const cuff = rs.filter(isCuff), a = avg(cuff);
   const counts = {}; for(const r of cuff){ const k = cat(r.sys,r.dia).k; counts[k]=(counts[k]||0)+1; }
-  $("trendStats").innerHTML = `<h3>Summary (cuff readings only)</h3>` + (cuff.length ?
-    `<div class="grid3"><div class="stat"><b>${a.sys}/${a.dia}</b><span>average</span></div>
-      <div class="stat"><b>${Math.max(...cuff.map(r=>r.sys))}</b><span>highest top</span></div>
-      <div class="stat"><b>${Math.min(...cuff.map(r=>r.sys))}</b><span>lowest top</span></div></div>
-      <div style="margin-top:10px">${CATS.filter(c=>counts[c.k]).map(c=>`<span class="chip"><i style="background:${c.color}"></i>${c.name}: ${counts[c.k]}</span>`).join("")}</div>`
-    : `<p class="muted">No cuff readings in this period.</p>`);
-  $("catGuide").innerHTML = [...CATS].reverse().map(c=>`<span class="chip"><i style="background:${c.color}"></i><b>${c.name}</b>&nbsp;${c.rule}</span>`).join("");
+  $("trendStats").innerHTML = `<h3>${t("summary")}</h3>` + (cuff.length ?
+    `<div class="grid3"><div class="stat"><b>${N(`${a.sys}/${a.dia}`)}</b><span>${t("average")}</span></div>
+      <div class="stat"><b>${N(Math.max(...cuff.map(r=>r.sys)))}</b><span>${t("highest")}</span></div>
+      <div class="stat"><b>${N(Math.min(...cuff.map(r=>r.sys)))}</b><span>${t("lowest")}</span></div></div>
+      <div class="row" style="margin-top:10px">${[["morningAvg",cuff.filter(isMorning)],["eveningAvg",cuff.filter(r=>!isMorning(r))]].map(([k,a])=>{const m=avg(a);return `<div class="stat"><b>${m.sys?N(`${m.sys}/${m.dia}`):"–"}</b><span>${t(k)}</span></div>`;}).join("")}</div>
+      <div style="margin-top:10px">${CATS.filter(c=>counts[c.k]).map(c=>`<span class="chip"><i style="background:${c.color}"></i>${catName(c)}: ${N(counts[c.k])}</span>`).join("")}</div>`
+    : `<p class="muted">${t("noPeriod")}</p>`);
+  $("catGuide").innerHTML = [...CATS].reverse().map(c=>`<span class="chip"><i style="background:${c.color}"></i><b>${catName(c)}</b>&nbsp;${t("rule_"+c.k)}</span>`).join("");
 }
 
 /* ---------- settings ---------- */
 function renderSettings(){
-  $("profList").innerHTML = S.profiles.map(p => `<div class="item" style="display:flex;align-items:center;gap:10px;padding:8px 0">
-    <span style="flex:1;font-weight:${p.id===S.active?700:400}">${esc(p.name)} <span class="muted">· ${S.readings.filter(r=>r.profileId===p.id).length} readings</span></span>
-    <button class="btn sec" data-ren="${p.id}" style="min-height:36px;padding:6px 10px">Rename</button>
-    ${S.profiles.length>1?`<button class="btn danger" data-rm="${p.id}" style="min-height:36px;padding:6px 10px">Remove</button>`:""}</div>`).join("");
+  $("profList").innerHTML = S.profiles.map(p => `<div style="display:flex;align-items:center;gap:10px;padding:8px 0">
+    <span style="flex:1;font-weight:${p.id===S.active?700:400}">${esc(p.name)} <span class="muted">· ${t("readingsN",{n:N(S.readings.filter(r=>r.profileId===p.id).length)})}</span></span>
+    <button class="btn sec" data-ren="${p.id}" style="min-height:40px;padding:6px 10px">${t("rename")}</button>
+    ${S.profiles.length>1?`<button class="btn danger" data-rm="${p.id}" style="min-height:40px;padding:6px 10px">${t("remove")}</button>`:""}</div>`).join("");
+  const pr = prof(); pr.meds ||= [];
+  document.querySelector("[data-t=medsHelp]").textContent = t("medsHelp",{name:pr.name});
+  $("medList").innerHTML = pr.meds.map(m => {
+    const last = m.log && m.log.length ? t("lastTaken",{time:fmtTime(m.log[m.log.length-1])}) : t("neverTaken");
+    return `<div class="med"><div><b>${esc(m.name)}</b>${m.dose?` · ${esc(m.dose)}`:""}<br><span class="muted">${last}</span></div>
+      <button class="btn" data-take="${m.id}" style="min-height:40px;padding:6px 12px">${t("taken")}</button>
+      <button class="del" data-rmmed="${m.id}" aria-label="${t("remove")}" style="border:0;background:none;font-size:22px;color:var(--muted)">×</button></div>`;
+  }).join("");
+  $("pinBox").innerHTML = S.pin
+    ? `<p>${t("pinIsOn")}</p><div class="row"><button class="btn sec" id="pinSetBtn">${t("pinChange")}</button><button class="btn danger" id="pinOffBtn">${t("pinOff")}</button></div>`
+    : `<p class="muted">${t("pinIsOff")}</p><button class="btn sec" id="pinSetBtn">${t("pinSet")}</button>`;
+  $("pinSetBtn").onclick = async () => {
+    const a = prompt(t("pinNew")); if(a===null) return;
+    const b = prompt(t("pinAgain")); if(b===null) return;
+    if(a!==b || !/^\d{4,8}$/.test(a)) return toast(t("pinMismatch"));
+    const salt = uid(); S.pin = {salt, hash: await hashPin(a, salt)}; save(); renderSettings(); toast(t("pinSaved"));
+  };
+  if($("pinOffBtn")) $("pinOffBtn").onclick = () => { S.pin = null; save(); renderSettings(); };
   const c = prof().cal;
-  $("calInfo").innerHTML = c ? `<p>${esc(prof().name)} is calibrated: cuff ${c.sys}/${c.dia} at fingertip heart rate ${c.hr}, on ${new Date(c.t).toLocaleDateString()}.</p>
-     <button class="btn danger" id="clearCal">Clear calibration</button>`
-    : `<p class="muted">${esc(prof().name)} is not calibrated yet, so fingertip measurements show heart rate only.</p>`;
+  $("calInfo").innerHTML = c ? `<p>${t("calOn",{name:esc(prof().name), sys:N(c.sys), dia:N(c.dia), hr:N(c.hr), date:new Date(c.t).toLocaleDateString(loc())})}</p>
+     <button class="btn danger" id="clearCal">${t("calClear")}</button>`
+    : `<p class="muted">${t("calOff",{name:esc(prof().name)})}</p>`;
   const cc = $("clearCal"); if(cc) cc.onclick = () => { prof().cal = null; save(); renderSettings(); };
 }
 $("profList").onclick = e => {
   const r = e.target.closest("[data-ren]"), d = e.target.closest("[data-rm]");
-  if(r){ const p = S.profiles.find(p=>p.id===r.dataset.ren); const n = prompt("New name", p.name); if(n && n.trim()){ p.name=n.trim().slice(0,30); save(); render(); } }
+  if(r){ const p = S.profiles.find(p=>p.id===r.dataset.ren); const n = prompt(t("renamePrompt"), p.name); if(n && n.trim()){ p.name=n.trim().slice(0,30); save(); render(); } }
   if(d){ const p = S.profiles.find(p=>p.id===d.dataset.rm);
-    if(confirm(`Remove ${p.name} and all their readings?`)){ S.profiles=S.profiles.filter(x=>x.id!==p.id); S.readings=S.readings.filter(x=>x.profileId!==p.id); if(S.active===p.id) S.active=S.profiles[0].id; save(); render(); } }
+    if(confirm(t("removeConfirm",{name:p.name}))){ S.profiles=S.profiles.filter(x=>x.id!==p.id); S.readings=S.readings.filter(x=>x.profileId!==p.id); if(S.active===p.id) S.active=S.profiles[0].id; save(); render(); } }
+};
+$("addMed").onclick = () => {
+  const n = $("medName").value.trim(); if(!n) return;
+  const p = prof(); p.meds ||= []; p.meds.push({id:uid(), name:n.slice(0,40), dose:$("medDose").value.trim().slice(0,30), log:[]});
+  $("medName").value = $("medDose").value = ""; save(); renderSettings();
+};
+$("medList").onclick = e => {
+  const tk = e.target.closest("[data-take]"), rm = e.target.closest("[data-rmmed]"), p = prof();
+  if(tk){ const m = p.meds.find(m=>m.id===tk.dataset.take); m.log.push(Date.now()); if(m.log.length>500) m.log.shift(); save(); renderSettings(); toast(t("medLogged",{name:m.name})); }
+  if(rm){ const i = p.meds.findIndex(m=>m.id===rm.dataset.rmmed); const [gone] = p.meds.splice(i,1); save(); renderSettings();
+    toast(gone.name+" ✕", t("undo"), () => { p.meds.splice(i,0,gone); save(); renderSettings(); }); }
 };
 $("addProf").onclick = () => {
   const n = $("newName").value.trim(); if(!n) return;
@@ -425,38 +701,47 @@ function download(name, text, type){
   setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
 }
 $("csvBtn").onclick = () => {
-  const rows = [["name","date_time","systolic","diastolic","pulse","category","source","arm","note"]];
+  const rows = [["name","date_time","systolic","diastolic","pulse","category","source","arm","tags","note"]];
   for(const r of [...S.readings].sort((a,b)=>a.t-b.t)){
     const p = S.profiles.find(p=>p.id===r.profileId);
-    rows.push([p?p.name:"", new Date(r.t).toISOString(), r.sys||"", r.dia||"", r.pulse||"", r.sys?cat(r.sys,r.dia).name:"", r.source==="finger"?"fingertip estimate (experimental)":r.source, r.arm||"", r.note||""]);
+    rows.push([p?p.name:"", new Date(r.t).toISOString(), r.sys||"", r.dia||"", r.pulse||"", r.sys?STR.en["cat_"+cat(r.sys,r.dia).k]:"", r.source==="finger"?"fingertip estimate (experimental)":r.source, r.arm||"", (r.tags||[]).join(" "), r.note||""]);
   }
-  download("blood-pressure.csv", rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n"), "text/csv");
+  // BOM so Excel opens Arabic names correctly
+  download("blood-pressure.csv", "﻿"+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n"), "text/csv");
 };
 $("bakBtn").onclick = () => download(`bp-backup-${new Date().toISOString().slice(0,10)}.json`, JSON.stringify(S), "application/json");
 $("restoreBtn").onclick = () => $("restoreIn").click();
 $("restoreIn").onchange = async e => {
   const f = e.target.files[0]; if(!f) return;
-  try{ const s = JSON.parse(await f.text()); if(!Array.isArray(s.profiles)||!Array.isArray(s.readings)) throw 0;
-    if(confirm("Replace everything on this phone with this backup?")){ S = s; save(); render(); alert("Restored."); } }
-  catch(_){ alert("That file is not a backup from this app."); }
+  try{ const s = JSON.parse(await f.text()); if(!Array.isArray(s.profiles)||!Array.isArray(s.readings)||!s.profiles.length) throw 0;
+    if(confirm(t("restoreConfirm"))){ s.lang ||= S.lang; if(!s.profiles.some(p=>p.id===s.active)) s.active=s.profiles[0].id; S = s; save(); applyLang(); render(); toast(t("restored")); } }
+  catch(_){ toast(t("notBackup")); }
   e.target.value = "";
 };
 
 /* ---------- add: form ---------- */
 let addMode = "manual", pendingSource = "manual", pendingExp = false;
+const TAGS = ["morning","evening","meds","exercise","stress","clinic"];
+let pendingTags = new Set();
+function renderTagBtns(){
+  $("fTags").innerHTML = TAGS.filter(k=>k!=="morning"&&k!=="evening").map(k=>`<button type="button" class="tagbtn" data-tag="${k}" aria-pressed="${pendingTags.has(k)}">${t("tag_"+k)}</button>`).join("");
+}
+$("fTags").onclick = e => { const b = e.target.closest("[data-tag]"); if(!b) return; const k=b.dataset.tag; pendingTags.has(k)?pendingTags.delete(k):pendingTags.add(k); renderTagBtns(); };
 $("addSeg").onclick = e => { const b=e.target.closest("button"); if(b) setMode(b.dataset.mode); };
 function setMode(m){
   addMode = m; stopFinger();
-  for(const b of $("addSeg").children) b.classList.toggle("on", b.dataset.mode===m);
+  for(const b of $("addSeg").children){ const on = b.dataset.mode===m; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); }
   $("m-photo").classList.toggle("hidden", m!=="photo");
   $("m-finger").classList.toggle("hidden", m!=="finger");
   $("m-form").classList.toggle("hidden", m==="finger");
-  $("formTitle").textContent = m==="photo" ? "Check the numbers" : "Type the reading";
+  $("formTitle").textContent = t(m==="photo" ? "checkTitle" : "typeTitle");
+  $("fingerResult").classList.add("hidden"); $("liveHr").textContent="--"; $("ringArc").setAttribute("stroke-dashoffset",440); fstat(t("ready"));
   resetForm(m);
 }
 function nowLocal(){ const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,16); }
 function resetForm(src){
   pendingSource = src; pendingExp = false;
+  pendingTags = new Set(); renderTagBtns();
   for(const id of ["fSys","fDia","fPul","fNote"]) $(id).value="";
   $("fWhen").value = nowLocal(); $("fArm").value="";
   $("formErr").classList.add("hidden"); $("formPreview").innerHTML="";
@@ -465,20 +750,21 @@ function resetForm(src){
 for(const id of ["fSys","fDia"]) $(id).addEventListener("input", preview);
 function preview(){
   const s=+$("fSys").value, d=+$("fDia").value;
-  if(s>=50 && d>=30){ const c=cat(s,d); $("formPreview").innerHTML=`<span class="pill" style="background:${c.color}">${c.name}</span>`; }
+  if(s>=50 && d>=30 && s>d){ const c=cat(s,d); $("formPreview").innerHTML=`<span class="pill" style="background:${c.color}">${catName(c)}</span>`; }
   else $("formPreview").innerHTML="";
 }
 $("cancelAdd").onclick = () => go("home");
 $("saveBtn").onclick = () => {
   const s=+$("fSys").value, d=+$("fDia").value, p=+$("fPul").value||null;
-  const err = !s||!d ? "Enter both the top and bottom numbers."
-    : s<50||s>260 ? "Top number should be between 50 and 260."
-    : d<30||d>160 ? "Bottom number should be between 30 and 160."
-    : d>=s ? "The top number must be higher than the bottom number. Check they are not swapped."
-    : p && (p<30||p>220) ? "Pulse should be between 30 and 220." : "";
-  if(err){ $("formErr").textContent=err; $("formErr").classList.remove("hidden"); return; }
-  S.readings.push({id:uid(), profileId:prof().id, t:new Date($("fWhen").value||Date.now()).getTime(), sys:s, dia:d, pulse:p,
-    source:pendingSource, arm:$("fArm").value, note:$("fNote").value.trim().slice(0,120), exp:pendingExp});
+  const [err, field] = !s||!d ? ["eBoth", !s?"fSys":"fDia"]
+    : s<50||s>260 ? ["eSys","fSys"]
+    : d<30||d>160 ? ["eDia","fDia"]
+    : d>=s ? ["eSwap","fSys"]
+    : p && (p<30||p>220) ? ["ePulse","fPul"] : [];
+  if(err){ $("formErr").textContent=t(err); $("formErr").classList.remove("hidden"); $(field).focus(); return; }
+  let when = new Date($("fWhen").value).getTime(); if(!when || when > Date.now()+6e4) when = Date.now();
+  S.readings.push({id:uid(), profileId:prof().id, t:when, sys:s, dia:d, pulse:p,
+    source:pendingSource, tags:[new Date(when).getHours() < 12 ? "morning" : "evening", ...pendingTags], arm:$("fArm").value, note:$("fNote").value.trim().slice(0,120), exp:pendingExp});
   save(); go("home");
 };
 
@@ -490,18 +776,17 @@ function loadTess(){
   return tessLoading ||= new Promise((ok, bad) => {
     const s = document.createElement("script");
     s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
-    s.onload = ok; s.onerror = () => { tessLoading=null; bad(new Error("offline")); }; document.head.appendChild(s);
+    s.onload = ok; s.onerror = () => { tessLoading=null; s.remove(); bad(new Error("offline")); }; document.head.appendChild(s);
   });
 }
 $("photoIn").onchange = async e => {
   const f = e.target.files[0]; e.target.value = ""; if(!f) return;
   resetForm("photo");
   const url = URL.createObjectURL(f); $("photoPrev").src = url; $("photoPrev").classList.remove("hidden");
-  const st = $("ocrStatus"); st.textContent = "Reading the numbers…";
+  const st = $("ocrStatus"); st.textContent = t("ocrReading"); $("photoBtn").disabled = true;
   try{
     await loadTess();
     const img = await new Promise((ok,bad)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=bad; i.src=url; });
-    // try both normal and inverted contrast; LCD digits are often dark on light, some are light on dark
     const nums = new Set(), all = [];
     for(const inv of [false,true]){
       const res = await Tesseract.recognize(prep(img, inv), "eng", {tessedit_char_whitelist:"0123456789", tessedit_pageseg_mode:"11"});
@@ -513,11 +798,11 @@ $("photoIn").onchange = async e => {
     const pick = pickBP(all);
     if(pick){
       $("fSys").value=pick.sys; $("fDia").value=pick.dia; if(pick.pulse) $("fPul").value=pick.pulse; preview();
-      st.innerHTML = "Found these numbers. <b>Please check them against the monitor</b> and fix anything wrong before saving.";
-    } else st.textContent = "Couldn't read the numbers clearly. Type them in below, or try a straighter photo without glare.";
+      st.textContent = t("ocrFound");
+    } else st.textContent = t("ocrNone");
   }catch(err){
-    st.textContent = err.message==="offline" ? "Reading photos needs internet the first time. Type the numbers in below." : "Couldn't read the photo. Type the numbers in below.";
-  }
+    st.textContent = t(err && err.message==="offline" ? "ocrOffline" : "ocrFail");
+  }finally{ $("photoBtn").disabled = false; }
 };
 function prep(img, invert){
   const max = 1400, sc = Math.min(1, max/Math.max(img.width,img.height));
@@ -530,7 +815,7 @@ function prep(img, invert){
   x.putImageData(d,0,0); return c;
 }
 function pickBP(words){
-  // Most cuff screens show SYS on top, DIA under it, pulse smallest at the bottom; the biggest digits are sys/dia.
+  // Most cuff screens show SYS on top, DIA under it, pulse at the bottom.
   const w = words.sort((a,b)=>a.y-b.y);
   for(let i=0;i<w.length;i++) for(let j=i+1;j<w.length;j++){
     const s=w[i].n, d=w[j].n;
@@ -548,34 +833,35 @@ let stream=null, raf=0, samples=[], t0=0, running=false;
 $("fingerBtn").onclick = () => running ? stopFinger(true) : startFinger();
 async function startFinger(){
   $("fingerResult").classList.add("hidden");
-  if(!navigator.mediaDevices?.getUserMedia){ return fstat("This browser can't use the camera. Open the app from its https web address in Safari or Chrome."); }
+  if(!navigator.mediaDevices?.getUserMedia){ return fstat(t("noCam")); }
   try{
     stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}, width:{ideal:320}, height:{ideal:240}, frameRate:{ideal:30}}, audio:false});
-  }catch(e){ return fstat("Camera permission was refused. Allow camera access for this page in your browser settings."); }
+  }catch(e){ return fstat(t("camDenied")); }
   const track = stream.getVideoTracks()[0];
   let torch = false;
   try{ if(track.getCapabilities?.().torch){ await track.applyConstraints({advanced:[{torch:true}]}); torch = true; } }catch(_){}
   const v = $("cam"); v.srcObject = stream; await v.play();
   samples=[]; t0=performance.now(); running=true;
-  $("fingerBtn").textContent="Stop";
-  fstat(torch ? "Place your fingertip over the camera and flash." : "Flash can't be turned on in this browser. Measure next to a bright lamp or window, finger over the camera.");
+  $("fingerBtn").textContent=t("stop");
+  fstat(t(torch ? "torchOn" : "torchOff"));
   const c = document.createElement("canvas"); c.width=40; c.height=30; const cx = c.getContext("2d",{willReadFrequently:true});
+  let lastMsg = "";
+  const say = k => { if(k!==lastMsg){ lastMsg=k; fstat(t(k)); } };
   const loop = () => {
     if(!running) return;
     cx.drawImage(v,0,0,40,30);
     const p = cx.getImageData(0,0,40,30).data; let r=0,g=0,b=0;
     for(let i=0;i<p.length;i+=4){ r+=p[i]; g+=p[i+1]; b+=p[i+2]; }
     const n=p.length/4; r/=n; g/=n; b/=n;
-    const t = (performance.now()-t0)/1000;
+    const ts = (performance.now()-t0)/1000;
     const covered = r>60 && r>g*1.6 && r>b*1.6;
-    samples.push({t, r, covered});
-    const el = Math.min(1, t/DUR);
-    $("ringArc").setAttribute("stroke-dashoffset", 440*(1-el));
-    if(!covered){ fstat("Cover the camera and flash completely with your fingertip."); }
-    else if(t>4){ const hr = analyse(samples.filter(s=>s.t>t-10)); $("liveHr").textContent = hr?.hr ? hr.hr : "--"; fstat("Keep still…"); }
-    else fstat("Finding your pulse…");
+    samples.push({t:ts, r, covered});
+    $("ringArc").setAttribute("stroke-dashoffset", 440*(1-Math.min(1, ts/DUR)));
+    if(!covered) say("cover");
+    else if(ts>4){ if(samples.length%15===0){ const hr = analyse(samples.filter(s=>s.t>ts-10)); $("liveHr").textContent = hr?.hr ? hr.hr : "--"; } say("still"); }
+    else say("finding");
     drawWave();
-    if(t>=DUR) return finishFinger();
+    if(ts>=DUR) return finishFinger();
     raf = requestAnimationFrame(loop);
   };
   raf = requestAnimationFrame(loop);
@@ -583,9 +869,9 @@ async function startFinger(){
 function fstat(s){ $("fingerStatus").textContent = s; }
 function stopFinger(user){
   running=false; cancelAnimationFrame(raf);
-  if(stream){ for(const t of stream.getTracks()) t.stop(); stream=null; }
-  $("fingerBtn").textContent="Start";
-  if(user){ fstat("Stopped."); $("ringArc").setAttribute("stroke-dashoffset",440); }
+  if(stream){ for(const tr of stream.getTracks()) tr.stop(); stream=null; }
+  $("fingerBtn").textContent=t("start");
+  if(user){ fstat(t("stopped")); $("ringArc").setAttribute("stroke-dashoffset",440); }
 }
 // Signal processing: resample to 30 Hz, remove slow drift, smooth, find peaks.
 function filtered(ss){
@@ -593,16 +879,16 @@ function filtered(ss){
   const fs=30, start=ss[0].t, end=ss[ss.length-1].t, N=Math.floor((end-start)*fs);
   if(N<60) return null;
   const x=new Array(N); let j=0;
-  for(let i=0;i<N;i++){ const t=start+i/fs; while(j<ss.length-2 && ss[j+1].t<t) j++;
-    const a=ss[j], b=ss[j+1]||a, f=b.t>a.t?(t-a.t)/(b.t-a.t):0; x[i]=a.r+(b.r-a.r)*f; }
+  for(let i=0;i<N;i++){ const ts=start+i/fs; while(j<ss.length-2 && ss[j+1].t<ts) j++;
+    const a=ss[j], b=ss[j+1]||a, f=b.t>a.t?(ts-a.t)/(b.t-a.t):0; x[i]=a.r+(b.r-a.r)*f; }
   const ma=(arr,w)=>{ const o=new Array(arr.length); let s=0; const q=[]; for(let i=0;i<arr.length;i++){ s+=arr[i]; q.push(arr[i]); if(q.length>w) s-=q.shift(); o[i]=s/q.length; } return o; };
-  const trend = ma(x, 45);                        // ~1.5 s drift
-  const hp = x.map((v,i)=>-(v-trend[i]));        // invert: blood pulse lowers red brightness
-  return {y: ma(hp, 4), fs};                      // light smoothing
+  const trend = ma(x, 45);
+  const hp = x.map((v,i)=>-(v-trend[i]));
+  return {y: ma(hp, 4), fs};
 }
 function analyse(ss){
   const f = filtered(ss); if(!f) return null;
-  const {y,fs} = f, minGap = Math.round(fs*0.33); // max 180 bpm
+  const {y,fs} = f, minGap = Math.round(fs*0.33);
   const sd = Math.sqrt(y.reduce((a,v)=>a+v*v,0)/y.length);
   const peaks=[];
   for(let i=2;i<y.length-2;i++){
@@ -617,72 +903,86 @@ function analyse(ss){
   const sorted=[...ibi].sort((a,b)=>a-b), med=sorted[sorted.length>>1];
   const good = ibi.filter(v=>Math.abs(v-med)<0.2*med);
   const mean = good.reduce((a,b)=>a+b,0)/good.length;
-  const quality = good.length/ibi.length;           // share of consistent beats
-  return {hr: Math.round(60/mean), quality, beats: good.length};
+  return {hr: Math.round(60/mean), quality: good.length/ibi.length, beats: good.length};
 }
 function drawWave(){
   const c=$("wave"), x=c.getContext("2d"); x.fillStyle="#111"; x.fillRect(0,0,c.width,c.height);
   const recent = samples.filter(s=>s.t>samples[samples.length-1].t-5);
   const f = filtered(recent); if(!f) return;
-  const y=f.y, mn=Math.min(...y), mx=Math.max(...y), rg=(mx-mn)||1;
+  const y=f.y; let mn=Infinity,mx=-Infinity; for(const v of y){ if(v<mn)mn=v; if(v>mx)mx=v; } const rg=(mx-mn)||1;
   x.strokeStyle="#4fd1a5"; x.lineWidth=2.5; x.beginPath();
   y.forEach((v,i)=>{ const px=i/(y.length-1)*c.width, py=c.height-8-(v-mn)/rg*(c.height-16); i?x.lineTo(px,py):x.moveTo(px,py); }); x.stroke();
 }
-let lastFinger = null;
 function finishFinger(){
   stopFinger(false);
   const cov = samples.filter(s=>s.covered).length/samples.length;
   const res = analyse(samples.filter(s=>s.t>3 && s.covered));
   const out = $("fingerResult"); out.classList.remove("hidden");
+  fstat(t("done"));
   if(!res || cov<0.8 || res.quality<0.6){
-    fstat("Done"); $("liveHr").textContent="--";
-    out.innerHTML = `<p class="warn">The signal was too weak or unsteady to measure. Cover the camera and flash fully, press lightly (not hard), stay still and try again. Warm hands help.</p>`;
+    $("liveHr").textContent="--";
+    out.innerHTML = `<p class="warn">${t("weak")}</p>`;
     return;
   }
-  $("liveHr").textContent = res.hr; fstat("Done");
+  $("liveHr").textContent = res.hr;
   const p = prof(), cal = p.cal;
   let est = null;
   if(cal){
     // EXPERIMENTAL: shift the person's own cuff calibration by the change in heart rate.
-    // Coefficients are rough population guesses, not a validated model.
+    // Coefficients are rough guesses, not a validated model.
     const dHr = res.hr - cal.hr;
-    est = {sys: Math.round(cal.sys + 0.6*dHr), dia: Math.round(cal.dia + 0.35*dHr)};
-    const days = (Date.now()-cal.t)/864e5;
-    est.stale = days > 30;
+    est = {sys: Math.round(cal.sys + 0.6*dHr), dia: Math.round(cal.dia + 0.35*dHr), stale: (Date.now()-cal.t)/864e5 > 30};
   }
-  lastFinger = {hr:res.hr, quality:res.quality, est};
   out.innerHTML = `
-    <div class="grid3"><div class="stat"><b>${res.hr}</b><span>heart rate</span></div>
-      <div class="stat"><b>${Math.round(res.quality*100)}%</b><span>signal quality</span></div>
-      <div class="stat"><b>${est?`${est.sys}/${est.dia}`:"–"}</b><span>BP estimate</span></div></div>
-    ${est ? `<p class="notice" style="margin-top:10px"><b>Experimental estimate only.</b> Based on ${esc(p.name)}'s cuff calibration and today's heart rate. It can be off by 15 mmHg or more. Do not use it for medicine decisions.${est.stale?" Calibration is over 30 days old: redo it with a cuff.":""}</p>`
-          : `<p class="muted" style="margin-top:10px">No BP estimate yet: ${esc(p.name)} needs a one-time calibration with a real cuff (see below).</p>`}
+    <div class="grid3"><div class="stat"><b>${N(res.hr)}</b><span>${t("hr")}</span></div>
+      <div class="stat"><b>${N(Math.round(res.quality*100)+"%")}</b><span>${t("quality")}</span></div>
+      <div class="stat"><b>${est?N(`${est.sys}/${est.dia}`):"–"}</b><span>${t("bpEst")}</span></div></div>
+    ${est ? `<p class="notice" style="margin-top:10px">${t("estNote",{name:esc(p.name)})}${est.stale?t("stale"):""}</p>`
+          : `<p class="muted" style="margin-top:10px">${t("noCal",{name:esc(p.name)})}</p>`}
     <div class="row" style="margin-top:10px;flex-wrap:wrap">
-      <button class="btn" id="saveFinger">Save</button>
-      <button class="btn sec" id="calFinger">Calibrate from this</button>
+      <button class="btn" id="saveFinger">${t("save")}</button>
+      <button class="btn sec" id="calFinger">${t("calFrom")}</button>
     </div>`;
   $("saveFinger").onclick = () => {
-    S.readings.push({id:uid(), profileId:p.id, t:Date.now(), sys:est?est.sys:null, dia:est?est.dia:null, pulse:res.hr, source:"finger", exp:true, note:"fingertip"+(est?" estimate":"")});
+    S.readings.push({id:uid(), profileId:p.id, t:Date.now(), sys:est?est.sys:null, dia:est?est.dia:null, pulse:res.hr, source:"finger", exp:true, note:t(est?"fingerNoteEst":"fingerNote")});
     save(); go("home");
   };
   $("calFinger").onclick = () => {
     const recent = mine().find(r => isCuff(r) && r.sys && Date.now()-r.t < 15*60e3);
     let sys, dia;
-    if(recent && confirm(`Use the cuff reading ${recent.sys}/${recent.dia} from ${fmtTime(recent.t)}?`)){ sys=recent.sys; dia=recent.dia; }
+    if(recent && confirm(t("useRecent",{sys:recent.sys, dia:recent.dia, time:fmtTime(recent.t)}))){ sys=recent.sys; dia=recent.dia; }
     else {
-      const v = prompt("Enter the cuff reading you just took, like 128/82"); if(!v) return;
-      const m = v.match(/(\d{2,3})\D+(\d{2,3})/); if(!m) return alert("Write it like 128/82");
+      const v = prompt(t("enterCuff")); if(!v) return;
+      const m = v.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).match(/(\d{2,3})\D+(\d{2,3})/);
+      if(!m) return toast(t("writeLike"));
       sys=+m[1]; dia=+m[2];
-      if(!(sys>dia && sys<=260 && dia>=30)) return alert("Those numbers don't look right.");
+      if(!(sys>dia && sys<=260 && dia>=30)) return toast(t("badNums"));
     }
     p.cal = {sys, dia, hr:res.hr, t:Date.now()}; save();
-    alert(`Calibrated ${p.name}. Future fingertip readings will show an experimental BP estimate.`);
+    toast(t("calDone",{name:p.name}));
   };
 }
 
+/* ---------- PIN lock ---------- */
+async function hashPin(pin, salt){
+  const data = new TextEncoder().encode(salt + ":" + pin);
+  if(crypto.subtle){ const h = await crypto.subtle.digest("SHA-256", data); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join(""); }
+  let h = 2166136261; for(const b of data){ h ^= b; h = Math.imul(h, 16777619); } return "f" + (h>>>0).toString(16);
+}
+function lock(){ $("lock").classList.remove("hidden"); $("pinIn").value=""; $("pinErr").textContent=""; setTimeout(()=>$("pinIn").focus(),50); }
+async function tryUnlock(){
+  if(await hashPin($("pinIn").value, S.pin.salt) === S.pin.hash){ $("lock").classList.add("hidden"); if(!S.seenNotice) $("welcome").showModal(); }
+  else { $("pinErr").textContent = t("pinWrong"); $("pinIn").value=""; }
+}
+$("unlockBtn").onclick = tryUnlock;
+$("pinIn").onkeydown = e => { if(e.key==="Enter") tryUnlock(); };
+$("forgotBtn").onclick = () => { if(confirm(t("forgotConfirm"))){ localStorage.removeItem(KEY); location.reload(); } };
+document.addEventListener("visibilitychange", () => { if(document.hidden && S.pin){ stopFinger(); lock(); } });
+
 /* ---------- start ---------- */
 $("welcomeOk").onclick = () => { S.seenNotice = true; save(); $("welcome").close(); };
-if(!S.seenNotice) $("welcome").showModal();
+applyLang();
+if(S.pin) lock(); else if(!S.seenNotice) $("welcome").showModal();
 if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
 go("home");
 </script>
